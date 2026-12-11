@@ -1,0 +1,16 @@
+# Render 蓝图：New → Blueprint，选本仓库即可
+services:
+  - type: web
+    name: xiangqi-online
+    runtime: node
+    plan: free            # 免费档：15 分钟没人访问会休眠，再打开约 1 分钟唤醒
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ROOM_PASSWORD
+        value: "123"
+      - key: NODE_VERSION
+        value: "22"

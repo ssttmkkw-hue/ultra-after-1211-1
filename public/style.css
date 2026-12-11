@@ -1,0 +1,156 @@
+:root {
+  --bg: #2b2420;
+  --card: #f6efe2;
+  --ink: #2d241d;
+  --muted: #7d6c5c;
+  --line: #5b3a1e;
+  --wood: #e8c48a;
+  --red: #b3261e;
+  --black: #1f1f1f;
+  --accent: #c0392b;
+  --ok: #2e7d32;
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: radial-gradient(circle at 30% 20%, #3d322b, var(--bg) 70%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+.hidden { display: none !important; }
+button {
+  font: inherit; cursor: pointer; border: 1px solid #b69b78; background: #fffaf0; color: var(--ink);
+  border-radius: 8px; padding: 8px 14px; transition: background .15s, transform .05s;
+}
+button:hover:not(:disabled) { background: #fff1d6; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); color: #fff; border-color: #8e2a20; }
+button.primary:hover:not(:disabled) { background: #a93226; }
+button.link { background: none; border: none; color: var(--muted); padding: 4px 0; text-decoration: underline; }
+input {
+  font: inherit; width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid #c9b394; background: #fff;
+  color: var(--ink);
+}
+input:focus { outline: 2px solid #e0a95c; outline-offset: -1px; }
+.card { background: var(--card); border-radius: 14px; padding: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.row { display: flex; gap: 10px; }
+.row > button { flex: 1; }
+.row.small button { padding: 6px 10px; font-size: 14px; }
+h1, h2, h3 { margin: 0; }
+h3 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+
+/* ---------- 大厅 ---------- */
+.lobby {
+  display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: flex-start;
+  padding: 6vh 16px 24px;
+}
+.gate { width: 340px; display: flex; flex-direction: column; gap: 12px; }
+.gate h1 { font-family: "STKaiti", "KaiTi", "Kaiti SC", serif; font-size: 34px; color: var(--red); }
+.gate h1 small { font-size: 16px; color: var(--muted); font-family: inherit; margin-left: 6px; }
+.gate .sub { margin: -6px 0 4px; color: var(--muted); font-size: 14px; }
+.gate label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
+.err { color: var(--accent); min-height: 1.2em; margin: 0; font-size: 14px; }
+.rooms { width: 360px; max-height: 70vh; display: flex; flex-direction: column; }
+.rooms-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.rooms h2 { font-size: 18px; }
+.rooms ul { list-style: none; margin: 0; padding: 0; overflow: auto; }
+.rooms li {
+  display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; background: #fffaf0;
+  margin-bottom: 8px; border: 1px solid #eadbc3;
+}
+.rooms li.empty { color: var(--muted); justify-content: center; background: none; border: none; }
+.rooms .rinfo { flex: 1; min-width: 0; }
+.rooms .rname { font-weight: 600; }
+.rooms .rmeta { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rooms li button { padding: 5px 10px; font-size: 13px; }
+.tag { font-size: 12px; padding: 1px 7px; border-radius: 10px; background: #e6d8c2; color: var(--muted); margin-left: 6px; }
+.tag.playing { background: #f7d9d4; color: var(--accent); }
+.conn { font-size: 13px; color: var(--ok); }
+.conn.bad { color: var(--accent); }
+
+/* ---------- 对局 ---------- */
+.game {
+  display: flex; gap: 20px; justify-content: center; align-items: flex-start; padding: 16px;
+}
+.board-wrap { width: min(92vw, calc((100vh - 140px) * 0.905), 640px); display: flex; flex-direction: column; gap: 8px; }
+.board {
+  position: relative; width: 100%; aspect-ratio: 96 / 106;
+  background: linear-gradient(135deg, #f0d19d, #e2b874 60%, #d9ab63);
+  border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 0 40px rgba(120,70,20,.25);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.board svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.board .pc { cursor: default; }
+.board.my-turn .pc.mine { cursor: pointer; }
+.board .hit { cursor: pointer; }
+.player-bar {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px;
+  background: rgba(246,239,226,.12); color: #f3e7d3; min-height: 44px; border: 2px solid transparent;
+}
+.player-bar.active { border-color: #f2c14e; background: rgba(242,193,78,.16); }
+.player-bar .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: #fff; flex: none; font-family: "STKaiti","KaiTi",serif; }
+.player-bar .dot.r { background: var(--red); }
+.player-bar .dot.b { background: #222; border: 1px solid #777; }
+.player-bar .pname { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player-bar .pname .me { font-size: 12px; color: #f2c14e; margin-left: 6px; font-weight: normal; }
+.player-bar .badge { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: rgba(255,255,255,.14); }
+.player-bar .badge.off { background: #7d2a22; }
+.player-bar .badge.ok { background: #2e6b33; }
+.player-bar button { padding: 4px 12px; font-size: 13px; }
+
+.side { width: 320px; display: flex; flex-direction: column; gap: 14px; }
+.info { display: flex; flex-direction: column; gap: 12px; }
+.info-head { display: flex; justify-content: space-between; align-items: center; }
+.status { font-size: 18px; font-weight: 600; min-height: 1.4em; }
+.status.check { color: var(--accent); }
+.status .you { color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions:empty { display: none; }
+.actions button { flex: 1 1 auto; }
+.pending { background: #fff4d6; border: 1px solid #e8c56a; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.moves {
+  margin: 0; padding: 0 0 0 0; list-style: none; max-height: 180px; overflow: auto;
+  display: grid; grid-template-columns: 34px 1fr 1fr; gap: 2px 6px; font-family: "STKaiti","KaiTi",serif; font-size: 16px;
+}
+.moves .no { color: var(--muted); font-family: inherit; font-size: 13px; text-align: right; padding-top: 2px; }
+.moves .r { color: var(--red); }
+.moves .last { background: #f6dfa8; border-radius: 4px; }
+.specs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.specs span { background: #eadfcd; padding: 3px 9px; border-radius: 12px; }
+.specs span.off { opacity: .5; }
+.specs .none { color: var(--muted); background: none; padding: 0; }
+.chat { display: flex; flex-direction: column; }
+.chat-log { height: 160px; overflow: auto; font-size: 14px; display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; word-break: break-all; }
+.chat-log .sys { color: var(--muted); font-size: 13px; }
+.chat-log b.r { color: var(--red); }
+.chat-log b.b { color: #222; }
+.chat-log b.w { color: #5c6b7a; }
+.chat-form { display: flex; gap: 6px; }
+.chat-form button { flex: none; }
+
+.toast {
+  position: fixed; left: 50%; top: 18px; transform: translate(-50%, -80px); background: rgba(30,24,20,.92); color: #fff;
+  padding: 10px 18px; border-radius: 10px; transition: transform .25s, opacity .25s; z-index: 10; pointer-events: none; font-size: 15px; opacity: 0;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* 结束遮罩 */
+.over-banner {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 16px 28px; border-radius: 14px;
+  background: rgba(40,28,20,.88); color: #fff; font-size: 24px; text-align: center; pointer-events: none;
+  font-family: "STKaiti","KaiTi",serif; box-shadow: 0 10px 30px rgba(0,0,0,.4); animation: pop .3s ease-out;
+}
+.over-banner small { display: block; font-size: 15px; opacity: .8; margin-top: 4px; font-family: -apple-system, sans-serif; }
+@keyframes pop { from { transform: translate(-50%, -50%) scale(.7); opacity: 0; } }
+
+@media (max-width: 900px) {
+  .game { flex-direction: column; align-items: center; padding: 10px; gap: 12px; }
+  .board-wrap { width: min(96vw, 560px); }
+  .side { width: min(96vw, 560px); }
+  .lobby { padding-top: 24px; }
+  .gate, .rooms { width: min(94vw, 400px); }
+}
+.pulse { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }

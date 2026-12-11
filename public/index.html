@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>中国象棋 · 联机对战</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 大厅 -->
+  <section id="lobby" class="lobby">
+    <form id="joinForm" class="card gate">
+      <h1>中国象棋 <small>联机对战</small></h1>
+      <p class="sub">同一房间：先进的两人对弈，其余人观战</p>
+      <label>昵称<input name="name" maxlength="12" placeholder="对局时显示的名字" autocomplete="nickname"></label>
+      <label>房间<input name="room" maxlength="12" placeholder="同一房间名的人在一起"></label>
+      <label>密码<input name="password" type="password" maxlength="16" placeholder="统一密码"></label>
+      <div class="row">
+        <button type="submit" class="primary">进入房间</button>
+        <button type="button" id="watchBtn">只观战</button>
+      </div>
+      <button type="button" id="randomRoom" class="link">随机一个新房间号</button>
+      <p class="err" id="joinErr"></p>
+    </form>
+    <div class="card rooms">
+      <div class="rooms-head"><h2>当前房间</h2><span id="connState" class="conn">连接中…</span></div>
+      <ul id="roomList"><li class="empty">暂无房间，新建一个吧</li></ul>
+    </div>
+  </section>
+
+  <!-- 对局 -->
+  <section id="game" class="game hidden">
+    <div class="board-wrap">
+      <div class="player-bar top" id="barTop"></div>
+      <div class="board" id="board"></div>
+      <div class="player-bar bottom" id="barBottom"></div>
+    </div>
+    <aside class="side">
+      <div class="card info">
+        <div class="info-head">
+          <span>房间 <b id="roomName"></b></span>
+          <span class="conn" id="gameConn"></span>
+        </div>
+        <div class="status" id="status"></div>
+        <div class="pending hidden" id="pending"></div>
+        <div class="actions" id="actions"></div>
+        <div class="row small">
+          <button type="button" id="inviteBtn">复制邀请链接</button>
+          <button type="button" id="leaveBtn">离开房间</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>棋谱</h3>
+        <ol class="moves" id="moves"></ol>
+      </div>
+      <div class="card">
+        <h3>观战 <span id="specCount"></span></h3>
+        <div class="specs" id="specs"></div>
+      </div>
+      <div class="card chat">
+        <h3>聊天</h3>
+        <div class="chat-log" id="chatLog"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" maxlength="120" placeholder="说点什么…" autocomplete="off">
+          <button type="submit">发送</button>
+        </form>
+      </div>
+    </aside>
+  </section>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="xiangqi.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

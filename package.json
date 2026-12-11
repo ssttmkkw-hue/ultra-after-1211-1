@@ -1,0 +1,17 @@
+{
+  "name": "xiangqi-online",
+  "private": true,
+  "version": "1.0.0",
+  "description": "中国象棋联机对战：双人对弈，多人观战",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node dev/net-test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
